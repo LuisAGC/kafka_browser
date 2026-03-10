@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: kafka-browser
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      group-id: kafka-browser-group
+      auto-offset-reset: earliest
+      properties:
+        specific.avro.reader: false
+    properties:
+      schema.registry.url: http://localhost:8081
+  browser:
+    max-fetch-limit: 100
